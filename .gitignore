@@ -1,0 +1,6 @@
+bin/
+*.dll
+*.pdb
+*.pcap
+*.db
+__pycache__/
