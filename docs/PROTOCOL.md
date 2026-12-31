@@ -6,9 +6,9 @@ Base: USB VID `0x3670`, PID `0x0500`. Commands are 64-byte output reports sent t
 
 | Report | Content |
 |---|---|
-| `80 58` | control: wheel PID (`08 08`), VID (`70 36`), then `01` to take or `00` to release control |
+| `80 58` | control: wheel PID (Neo X `08 08`, GT Neo `05 08`), VID (`70 36`), then `01` to take or `00` to release control |
 | `80 54` | LEDs 0–40, R, G, B per LED with 4 bits each, low nibble first |
-| `80 55` | LEDs 41–81, not needed for the Neo X |
+| `80 55` | LEDs 41–81, only needed for the GT Neo (the Neo X has 41 LEDs) |
 
 Leave 5 ms between two reports.
 

@@ -1,0 +1,26 @@
+# The plugin itself needs SimHub's DLLs to compile, so only the LED profiles are checked here.
+name: LED profiles
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generated profiles match their sources
+        run: |
+          python profiles/make.py
+          git add --intent-to-add profiles
+          git diff --exit-code -- profiles
+      - name: Test profiles
+        run: node --test profiles/profiles.test.mjs

@@ -99,7 +99,7 @@ You only need this if SimHub is **not** in `C:\Program Files (x86)\SimHub`. To f
 
 ### Uninstall
 
-Close SimHub and delete `NeoXOverBase.dll` as well as the folders `6F0E2B1C-…`, `B3D94A77-…` and `D0AE0CD0-…` in `DevicesBuiltInProfiles`.
+Close SimHub and delete `NeoXOverBase.dll` as well as the folders `6F0E2B1C-…`, `B3D94A77-…` and `D0AE0CD0-…` in `DevicesBuiltInProfiles`. The device pictures are `6F0E2B1C-….png` and `B3D94A77-….png` in `DevicesLogos`; keep `D0AE0CD0-….png`, it belongs to SimHub.
 
 A SimPro wheel profile without effects is recommended.
 
@@ -148,7 +148,22 @@ To check the alignment, select `00 Orientation test`: the orange LED must be exa
 
 ![Preview of all themes on the base](docs/themes-base.png)
 
-To add a theme, copy a file in `profiles/themes` and run `python profiles/make.py`.
+### Adding a theme
+
+Copy a file in `profiles/themes`, edit it and run `python profiles/make.py` (Python 3.9 or newer). The `.ledsprofile` files are generated, so never edit them by hand. The first line of a theme is its name. `theme(f)` returns these values, all colours as `[r, g, b]`:
+
+| Key | Meaning |
+|---|---|
+| `color(x, y, ring)` | button, encoder ring or base ring colour. `x`: 0 = centre line, 1 = outside. `y`: 0 = top, 1 = bottom. `ring`: true for encoder rings |
+| `dot` | selected encoder position |
+| `limiter` | two pit limiter colours |
+| `rev` | five rev light colours, first to last |
+| `shift` | flash colour at the shift RPM |
+| `idle(i, x)` | optional, strip and base ring colour while no game runs. `i`: LED index. `x`: strip 0 = centre, 1 = ends; base ring 0 = bottom, 1 = top |
+
+`f` contains the time `f.t` in seconds, `f.ratio` (RPM / shift RPM) and the helpers `mix`, `pal`, `wave` and `dim` from `profiles/effect.js`.
+
+`node --test profiles/profiles.test.mjs` (Node 20 or newer) runs every generated profile without SimHub and checks the signals described above.
 
 ## Neo X LEDs
 
