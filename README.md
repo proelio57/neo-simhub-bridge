@@ -8,13 +8,80 @@ Out of the box, SimHub 9.13.8 controls the Neo X over USB only. It uses the rout
 
 ## Installation
 
-1. Close SimHub.
-2. Run `.\build.ps1` in PowerShell. If SimHub is installed elsewhere: `.\build.ps1 -SimHub "D:\SimHub"`.
-3. Run `.\install.ps1` (same `-SimHub` option). It copies the plugin, the LED profiles and the device picture.
-4. Start SimHub and add the device **Simagic Neo X (via base)** under *Devices*.
-5. Disable the regular "Simagic Neo X" (USB) device.
+You don't need to know PowerShell. Copy the commands one line at a time, paste them with a right-click and press Enter.
 
-To uninstall, close SimHub and delete `NeoXOverBase.dll` as well as the folders `6F0E2B1C-…`, `B3D94A77-…` and `D0AE0CD0-…` in `DevicesBuiltInProfiles`.
+**1. Download and unzip**
+
+On the GitHub page click **Code** > **Download ZIP**. Then right-click the ZIP file and choose **Extract All**.
+
+**2. Copy the folder path**
+
+Open the extracted folder until you see `install.ps1` and `build.ps1` (there may be a second `neo-simhub-bridge-main` folder inside the first one). Click the address bar at the top of the Explorer window and copy the path.
+
+**3. Close SimHub, then open PowerShell as administrator**
+
+Press the Windows key, type `powershell`, right-click **Windows PowerShell** and choose **Run as administrator**.
+
+**4. Go to the folder**
+
+Type `cd`, a space and a quotation mark, paste your path and add a closing quotation mark. Example (yours will be different):
+
+```powershell
+cd "C:\Users\YourName\Downloads\neo-simhub-bridge-main"
+```
+
+Check that you are in the right place. This must print `True`:
+
+```powershell
+Test-Path .\install.ps1
+```
+
+**5. Allow the scripts for this window**
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+If it asks for confirmation, type `Y` (German Windows: `J`). This only lasts until you close the window.
+
+**6. Build and install**
+
+You need both commands, `build.ps1` first:
+
+```powershell
+.\build.ps1
+.\install.ps1
+```
+
+The first one ends with `OK: ...`, the second one with `Installed.`
+
+**7. Set up SimHub**
+
+Start SimHub and add the device **Simagic Neo X (via base)** or **Simagic GT Neo (via base)** under *Devices*. Disable the regular USB device of your wheel.
+
+### SimHub installed somewhere else?
+
+You only need this if SimHub is **not** in `C:\Program Files (x86)\SimHub`. To find it, right-click your SimHub shortcut and choose **Open file location**, then copy the path from the address bar. Use it in place of the commands in step 6:
+
+```powershell
+.\build.ps1 -SimHub "D:\SimHub"
+.\install.ps1 -SimHub "D:\SimHub"
+```
+
+### Troubleshooting
+
+| Message | Fix |
+|---|---|
+| `... is not recognized` / `does not exist` | You are in the wrong folder. Repeat step 4. |
+| `running scripts is disabled on this system` | Run the command from step 5. |
+| `SimHub not found in ...` | Add your SimHub path, see above. |
+| `Please close SimHub first.` | Exit SimHub completely, also from the tray next to the clock. |
+| `Access to the path ... is denied` | Open PowerShell as administrator (step 3). |
+| `Cannot find path ... NeoXOverBase.dll` | Run `.\build.ps1` first and check that it ends with `OK`. |
+
+### Uninstall
+
+Close SimHub and delete `NeoXOverBase.dll` as well as the folders `6F0E2B1C-…`, `B3D94A77-…` and `D0AE0CD0-…` in `DevicesBuiltInProfiles`.
 
 A SimPro wheel profile without effects is recommended.
 
