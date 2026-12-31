@@ -10,6 +10,22 @@ Out of the box, SimHub 9.13.8 controls the Neo X over USB only. It uses the rout
 
 **Easy way:** close SimHub, download and extract the ZIP (step 1 below), then double-click `install.cmd` and confirm the administrator prompt. It finds your SimHub folder (or asks for it), tells you if SimHub is still running, then builds and installs the plugin. If Windows shows "Windows protected your PC", click **More info** > **Run anyway**. Then continue with step 7.
 
+### What `install.cmd` does
+
+It shows this list first and waits for a key press, so you can still cancel.
+
+1. Asks for administrator rights (needed to write into Program Files).
+2. Finds your SimHub folder: running SimHub, the Windows list of installed programs, the default folders. Otherwise it asks you.
+3. Waits until SimHub is closed. It is only forced to close if you type `F`.
+4. Builds `bin\NeoXOverBase.dll` from the source code in `src`, using the compiler that comes with Windows.
+5. Copies into the SimHub folder:
+   - `NeoXOverBase.dll`
+   - the LED profiles to `DevicesBuiltInProfiles` (existing files with the same name are replaced)
+   - the device pictures to `DevicesLogos`, only if there is none yet
+6. Asks whether to start SimHub.
+
+It downloads nothing and changes no Windows settings. `ExecutionPolicy Bypass` applies only to the script run it starts. The files involved are `install.cmd`, `setup.ps1`, `build.ps1` and `install.ps1`, all readable in any text editor.
+
 **Manual way:** you don't need to know PowerShell. Copy the commands one line at a time, paste them with a right-click and press Enter.
 
 **1. Download and unzip**
