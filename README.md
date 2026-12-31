@@ -8,7 +8,9 @@ Out of the box, SimHub 9.13.8 controls the Neo X over USB only. It uses the rout
 
 ## Installation
 
-You don't need to know PowerShell. Copy the commands one line at a time, paste them with a right-click and press Enter.
+**Easy way:** close SimHub, download and extract the ZIP (step 1 below), then double-click `install.cmd` and confirm the administrator prompt. It finds your SimHub folder (or asks for it), tells you if SimHub is still running, then builds and installs the plugin. If Windows shows "Windows protected your PC", click **More info** > **Run anyway**. Then continue with step 7.
+
+**Manual way:** you don't need to know PowerShell. Copy the commands one line at a time, paste them with a right-click and press Enter.
 
 **1. Download and unzip**
 
